@@ -1,0 +1,11 @@
+export type SiteImage = { id: string; src: string; alt: string; section: string; status: "provisional" | "confirmed"; width: number; height: number; notes: string; srcSet?: string; sizes?: string };
+export const images: SiteImage[] = [
+  { id: "training", src: "/images/provisional/01-entrenamiento.webp", alt: "Personas realizando zancadas sobre BOSU en la sala de entrenamiento", section: "hero", status: "provisional", width: 309, height: 365, notes: "Pedir original HD de entrenamiento, sin texto ni iconos y con permiso de las personas retratadas." },
+  { id: "racks", src: "/images/provisional/02-sala-racks.webp", alt: "Racks, balones medicinales y kettlebells en la sala de SÍSTOLE", section: "space", status: "provisional", width: 319, height: 268, notes: "Pedir original HD de la sala, sin iconos." },
+  { id: "reception", src: "/images/provisional/03-recepcion.webp", alt: "Entrada y recepción del centro con el logo de SÍSTOLE en la pared", section: "space", status: "provisional", width: 307, height: 403, notes: "Pedir foto HD de recepción sin decoración temporal ni iconos." },
+  { id: "equipment", src: "/images/provisional/04-zona-material.webp", alt: "Zona de mancuernas y material junto a los listones de madera", section: "space", status: "provisional", width: 318, height: 390, notes: "Pedir original HD del material sin iconos." },
+  { id: "bosu", src: "/images/provisional/05-ejercicio-bosu.webp", alt: "Detalle de un ejercicio de equilibrio sobre BOSU junto a una kettlebell", section: "training", status: "provisional", width: 305, height: 390, notes: "Pedir detalle HD de ejercicio sin iconos y con permisos de uso." },
+  { id: "team", src: "/images/provisional/06-equipo-centro.webp", alt: "Dos personas en la entrada del centro junto al logo de SÍSTOLE", section: "team", status: "provisional", width: 308, height: 409, notes: "Pedir foto original HD y autorización de las personas; no identificar a quienes aparecen." },
+  { id: "exterior", src: "/images/provisional/07-exterior.webp", alt: "Fachada de SÍSTOLE con el rótulo iluminado de noche", section: "space", status: "provisional", width: 318, height: 341, notes: "Pedir foto original HD de fachada sin iconos." },
+];
+export const getImage = (id: string) => images.find(image => image.id === id);
