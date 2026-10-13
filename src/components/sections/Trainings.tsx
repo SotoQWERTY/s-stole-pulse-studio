@@ -1,7 +1,50 @@
 import { ArrowUpRight } from "lucide-react";
+import { SectionLabel } from "@/components/Reveal";
 import { SiteImage } from "@/components/SiteImage";
 import { site } from "@/content/site";
-import { isVisible } from "@/content/visibility";
+import { sectionNumber } from "@/content/sections";
+import { isVisible, visibleImageIds } from "@/content/visibility";
+
 export function Trainings() {
-  return <section className="trainings section-pad" id="entrenamientos"><div className="training-intro"><div><span className="micro">{site.training.label}</span><h2>{site.training.title}<br /><span>{site.training.emphasis}</span></h2></div><p className="training-note">PERSONAL.<br />FUNCIONAL.<br /><span>SIEMPRE CON CRITERIO.</span></p></div><div className="training-list">{site.training.items.filter(item => isVisible(item)).map(item => <article key={item.number} className="training-item"><span className="training-number micro">/{item.number}</span><div><span className="micro training-tag">{item.tag}</span><h3>{item.name}</h3><p>{item.text}</p><a className="text-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Hablemos de tu entrenamiento<ArrowUpRight size={17} /></a></div><SiteImage id={item.number === "01" ? "equipment" : "bosu"} className="training-image" /></article>)}</div></section>;
+  const { training } = site;
+  const items = training.items.filter(item => isVisible(item));
+  return (
+    <section className="trainings section section-dark" id="entrenamientos" aria-labelledby="trainings-title">
+      <div className="container">
+        <SectionLabel index={sectionNumber("entrenamientos")}>{training.label}</SectionLabel>
+        <div className="trainings-head">
+          <h2 id="trainings-title" className="section-title" data-reveal>
+            {training.title} <span>{training.emphasis}</span>
+          </h2>
+          <p data-reveal>{training.intro}</p>
+        </div>
+        <div className="training-list">
+          {items.map((item, index) => {
+            const photos = visibleImageIds(item.images);
+            return (
+              <article key={item.id} className={`training ${index % 2 ? "training-reverse" : ""} ${photos.length ? "" : "training-no-media"}`} aria-labelledby={`training-${item.id}`}>
+                <div className="training-media" data-reveal>
+                  <span className="training-number" aria-hidden="true">{item.number}</span>
+                  {photos[0] && <SiteImage id={photos[0]} className="training-photo-main" sizes="(max-width: 767px) 80vw, 440px" />}
+                  {photos[1] && <SiteImage id={photos[1]} className="training-photo-second" sizes="(max-width: 767px) 44vw, 240px" />}
+                </div>
+                <div className="training-copy" data-reveal>
+                  <p className="kicker">{item.kicker}</p>
+                  <h3 id={`training-${item.id}`}>{item.name}</h3>
+                  <p className="training-text">{item.text}</p>
+                  <ul className="benefits">
+                    {item.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}
+                  </ul>
+                  <a className="text-link" href={site.instagram} target="_blank" rel="noopener noreferrer">
+                    {item.cta}
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 }
